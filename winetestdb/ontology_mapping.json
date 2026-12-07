@@ -1,0 +1,62 @@
+{
+  "ontology_iri": "https://example.org/wine-learning",
+  "ontology_sha256": "b1ffac3f3750236543ddfac5f76c3db2863de812cd148adb7c48c69c8a7b453c",
+  "status": "Mapping specification only; no agent, MCP server or automatic synchronization is implemented.",
+  "identity": "Use ontology_iri from each entity table; all original 26 named individuals retain their exact IRIs.",
+  "classes": {
+    "Wine": "wines",
+    "Winery": "wineries",
+    "Region": "regions",
+    "GrapeVariety": "grape_varieties",
+    "Food": "foods",
+    "Seafood": "foods WHERE food_type='Seafood'",
+    "MeatDish": "foods WHERE food_type='MeatDish'",
+    "WineColor": "wine_colors",
+    "WineBody": "wine_bodies",
+    "WineSugar": "wine_sugars"
+  },
+  "object_properties": {
+    "hasMaker": "wines.winery_id -> wineries.id",
+    "produces": "inverse of hasMaker (no duplicate storage)",
+    "hasColor": "wines.color_code -> wine_colors.code",
+    "hasBody": "wines.body_code -> wine_bodies.code",
+    "hasSugar": "wines.sugar_code -> wine_sugars.code",
+    "madeFromGrape": "wine_grapes(wine_id,grape_id)",
+    "hasRegion": "wine_regions(wine_id,region_id); ancestors available in v_wine_regions_resolved",
+    "regionWithin": "regions.parent_region_id -> regions.id; transitive ancestors via v_region_ancestors WHERE depth>0",
+    "pairsWellWith": "wine_food_pairings(wine_id,food_id)"
+  },
+  "data_properties": {
+    "wineName": "wines.wine_name (xsd:string)",
+    "vintageYear": "wines.vintage_year (xsd:integer)",
+    "alcoholPercent": "wines.alcohol_percent (xsd:decimal; 13.5 means 13.5%)"
+  },
+  "derived_classes": {
+    "RedWine": "Wine AND hasColor value Red",
+    "WhiteWine": "Wine AND hasColor value White",
+    "RoseWine": "Wine AND hasColor value Rose",
+    "DryWine": "Wine AND hasSugar value Dry",
+    "FullBodiedRedWine": "RedWine AND hasBody value Full",
+    "FrenchWine": "Wine AND hasRegion value France (including inferred ancestors)",
+    "SeafoodPairedWine": "Wine AND pairsWellWith some Seafood"
+  },
+  "database_extensions": [
+    "winery home region (not used to infer wine origin)",
+    "founded_year",
+    "website",
+    "skin_color",
+    "blend_percent",
+    "pairing_score",
+    "bottle_ml",
+    "retail_price_cny",
+    "stock_bottles",
+    "data_status"
+  ],
+  "null_semantics": "SQL NULL is missing information: omit the corresponding RDF triple, never turn NULL into a literal or negative OWL assertion.",
+  "limits": [
+    "Schema permits only one maker and one direct parent per region as dataset-specific simplifications; OWL itself does not require these maxima.",
+    "SQL CHECK constraints and required fields are database validation, not replacements for OWL semantics.",
+    "Views are manually written equivalents for the sample rules, not an OWL reasoning implementation.",
+    "UnspecifiedWine intentionally remains incomplete; all other wines have grapes, maker, color and origin."
+  ]
+}

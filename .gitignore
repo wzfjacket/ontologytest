@@ -1,0 +1,27 @@
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local service state, logs and Java build dependencies
+wine-agent/state/
+wine-agent/reasoner/classes/
+wine-agent/reasoner/lib/
+*.log
+*.pid
+
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

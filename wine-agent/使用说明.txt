@@ -1,0 +1,71 @@
+葡萄酒本体智能体 — 本机服务
+
+打开网址：http://127.0.0.1:8766
+MCP 地址：http://127.0.0.1:8766/mcp
+目录：F:\ontology\ontologystresult\wine-agent
+
+开始使用
+1. 服务已启动时，直接打开上面的网址。
+2. 尚无 API Key：在“智能问答”切换“无需 Key · 链路验证”，点击固定示例。
+   示例实际执行本体推理与 MySQL 查询，不调用模型，不是自然语言智能体演示。
+3. 使用自由提问：进入“模型配置”，选择千问或 DeepSeek，输入对应 API Key。
+   Base URL 和模型名称都可自行修改；点击“获取模型列表”读取服务商实时目录。
+   如账号不支持模型发现，可手动填写官方模型 ID。
+4. 保存配置，点击“测试连接”，然后切换回“模型智能问答”。
+   测试连接会发送一次简短模型请求，可能产生少量 API 用量。
+5. 例子：找出法国的饱满酒体红葡萄酒，价格低于300元，库存至少100瓶，按价格升序。
+
+模型配置
+千问默认兼容地址：https://dashscope.aliyuncs.com/compatible-mode/v1
+千问也可使用当前工作空间专属 Base URL，地域与 API Key 必须匹配。
+DeepSeek 默认地址：https://api.deepseek.com
+预设模型参考 2026-12-04 官方文档；模型名称可自由输入，不锁定旧版本。
+思考模式可选服务商默认、开启、关闭；部分模型只支持思考模式。
+API Key 按供应商分别保存，不会返回给浏览器。配置以 Windows DPAPI 加密，只能由对应 Windows 用户解密。
+使用云端 API 时，提问、相关本体定义和工具查询结果会发往所配置的模型服务。
+使用内网模型：选“自定义兼容接口 / 内网模型”，填写支持工具调用的 Chat Completions 接口。
+
+服务启动与停止
+重启电脑后，双击“启动葡萄酒智能体.cmd”。该脚本在后台启动服务并打开浏览器。
+需要停止时，在本目录 PowerShell 中运行 .\stop.ps1。
+只监听 127.0.0.1，因此链接只在这台电脑可用；没有将数据库或网页发布到公网。
+本机 MySQL80 服务需要运行。运行时使用专门的只读账号，不使用 root。
+
+实际链路
+主智能体 → MCP get_business_context → 实际 OWL 定义
+主智能体 → MCP query_wines → MySQL 一致性快照 → 实例映射 → OWLAPI/HermiT → 参数化 SQL → 返回数据
+MCP explain_result → 返回该查询快照中的酒款事实、产区路径、葡萄配比和搭配
+网页中的“本体与数据”可以查看实际加载的类与属性。
+查询依据展示 OWL 哈希、数据快照哈希、候选数量和 SQL 参数。
+
+本体及数据
+加载上一级目录的 WineLearning.owl，不修改原始文件。
+类/属性/公理取自 OWL，业务实例事实取自 MySQL winetestdb，不叠加陈旧教学断言。
+本体文件变化或数据库数据变化后，下一次查询会检测版本并重新加载。
+原 OWL 外部 imports 与 DTD 被禁用；要引入外部本体，需要先审查并调整运行时策略。
+价格、库存是数据库扩展字段，目前未定义在 OWL 中。
+NULL 表示信息缺失，不等于 OWL 中的否定；没有推导到某个分类，不等于证明不属于该分类。
+数据是模拟业务数据，不是真实酒类商品资料。
+
+验证情况
+实际 OWL/HermiT/数据库查询与基准匹配。
+在本体测试副本新增 FrenchDryWine，无需修改查询代码即可推导48款，原文件不变。
+模型接口用本地模拟服务测试了 SSE 分段、工具参数拼接、思考上下文和错误处理。
+完整 Harness→MCP→HermiT→MySQL 工具往返已通过；这项测试的云模型响应使用模拟服务。
+尚未使用用户的真实千问/DeepSeek API Key 验证。请配置后使用“测试连接”和自由提问验证。
+示例模式只运行固定示例，不能替代真实大模型测试。
+
+文件说明
+static/：网页；server.py：本地 HTTP 与 MCP；agent.py：模型工具循环。
+providers.py：千问与 DeepSeek 兼容接口；semantic.py：本体与查询服务。
+database.py：只读数据库访问和映射；reasoner/：Java OWLAPI/HermiT 推理桥。
+state/：本机加密配置、进程编号和运行日志。不要把这个目录复制给其他人。
+requirements.lock.txt：已安装 Python 依赖版本；.venv/：独立运行环境。
+tests/：接口和链路测试；reasoner/validation_report.json：推理测试记录。
+state/server.stderr.log 与 state/reasoner.log：排查服务问题时查看。
+
+官方接口参考
+https://api-docs.deepseek.com/api/list-models/
+https://api-docs.deepseek.com/guides/thinking_mode/
+https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/
+https://help.aliyun.com/zh/model-studio/list-models

@@ -1,0 +1,690 @@
+[
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "foods",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(80)",
+    "table": "foods",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(100)",
+    "table": "foods",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "MUL",
+    "type": "enum('Seafood','MeatDish')",
+    "table": "foods",
+    "column": "food_type",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(255)",
+    "table": "foods",
+    "column": "description",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "foods",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "foods",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "grape_varieties",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(80)",
+    "table": "grape_varieties",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(100)",
+    "table": "grape_varieties",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "enum('dark','light')",
+    "table": "grape_varieties",
+    "column": "skin_color",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(255)",
+    "table": "grape_varieties",
+    "column": "description",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "grape_varieties",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "grape_varieties",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "regions",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(80)",
+    "table": "regions",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "MUL",
+    "type": "varchar(100)",
+    "table": "regions",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "MUL",
+    "type": "int unsigned",
+    "table": "regions",
+    "column": "parent_region_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "enum('country','region','district')",
+    "table": "regions",
+    "column": "region_level",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "regions",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "regions",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_region_ancestors",
+    "column": "descendant_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_region_ancestors",
+    "column": "ancestor_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "bigint",
+    "table": "v_region_ancestors",
+    "column": "depth",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_wine_details",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(80)",
+    "table": "v_wine_details",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(200)",
+    "table": "v_wine_details",
+    "column": "wine_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_wine_details",
+    "column": "winery_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(16)",
+    "table": "v_wine_details",
+    "column": "color_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(16)",
+    "table": "v_wine_details",
+    "column": "body_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(16)",
+    "table": "v_wine_details",
+    "column": "sugar_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "smallint unsigned",
+    "table": "v_wine_details",
+    "column": "vintage_year",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "decimal(4,1)",
+    "table": "v_wine_details",
+    "column": "alcohol_percent",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "smallint unsigned",
+    "table": "v_wine_details",
+    "column": "bottle_ml",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "decimal(10,2)",
+    "table": "v_wine_details",
+    "column": "retail_price_cny",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_wine_details",
+    "column": "stock_bottles",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "enum('complete','incomplete')",
+    "table": "v_wine_details",
+    "column": "data_status",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(255)",
+    "table": "v_wine_details",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "v_wine_details",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(100)",
+    "table": "v_wine_details",
+    "column": "winery_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "v_wine_details",
+    "column": "color_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "v_wine_details",
+    "column": "body_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "v_wine_details",
+    "column": "sugar_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_wine_regions_resolved",
+    "column": "wine_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "v_wine_regions_resolved",
+    "column": "region_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "PRI",
+    "type": "varchar(16)",
+    "table": "wine_bodies",
+    "column": "code",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "wine_bodies",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "wine_bodies",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "varchar(16)",
+    "table": "wine_colors",
+    "column": "code",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "wine_colors",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "wine_colors",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_food_pairings",
+    "column": "wine_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_food_pairings",
+    "column": "food_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint unsigned",
+    "table": "wine_food_pairings",
+    "column": "pairing_score",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(255)",
+    "table": "wine_food_pairings",
+    "column": "notes",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_grapes",
+    "column": "wine_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_grapes",
+    "column": "grape_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "decimal(5,2)",
+    "table": "wine_grapes",
+    "column": "blend_percent",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_regions",
+    "column": "wine_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wine_regions",
+    "column": "region_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "varchar(16)",
+    "table": "wine_sugars",
+    "column": "code",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(40)",
+    "table": "wine_sugars",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "wine_sugars",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wineries",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(80)",
+    "table": "wineries",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "MUL",
+    "type": "varchar(100)",
+    "table": "wineries",
+    "column": "name_zh",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "MUL",
+    "type": "int unsigned",
+    "table": "wineries",
+    "column": "home_region_id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "smallint unsigned",
+    "table": "wineries",
+    "column": "founded_year",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(255)",
+    "table": "wineries",
+    "column": "website",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "wineries",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "wineries",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  },
+  {
+    "key": "PRI",
+    "type": "int unsigned",
+    "table": "wines",
+    "column": "id",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(80)",
+    "table": "wines",
+    "column": "entity_key",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "varchar(200)",
+    "table": "wines",
+    "column": "wine_name",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "int unsigned",
+    "table": "wines",
+    "column": "winery_id",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "varchar(16)",
+    "table": "wines",
+    "column": "color_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "varchar(16)",
+    "table": "wines",
+    "column": "body_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "varchar(16)",
+    "table": "wines",
+    "column": "sugar_code",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "smallint unsigned",
+    "table": "wines",
+    "column": "vintage_year",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "decimal(4,1)",
+    "table": "wines",
+    "column": "alcohol_percent",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "smallint unsigned",
+    "table": "wines",
+    "column": "bottle_ml",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "MUL",
+    "type": "decimal(10,2)",
+    "table": "wines",
+    "column": "retail_price_cny",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "int unsigned",
+    "table": "wines",
+    "column": "stock_bottles",
+    "default": null,
+    "nullable": "YES"
+  },
+  {
+    "key": "",
+    "type": "enum('complete','incomplete')",
+    "table": "wines",
+    "column": "data_status",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "UNI",
+    "type": "varchar(255)",
+    "table": "wines",
+    "column": "ontology_iri",
+    "default": null,
+    "nullable": "NO"
+  },
+  {
+    "key": "",
+    "type": "tinyint(1)",
+    "table": "wines",
+    "column": "is_synthetic",
+    "default": "1",
+    "nullable": "NO"
+  }
+]

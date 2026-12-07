@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:w="https://example.org/wine-learning#">
+  <owl:Ontology rdf:about="https://example.org/wine-learning">
+    <owl:versionInfo>1.0.0 — 2026-12-04</owl:versionInfo>
+    <rdfs:label>Wine Learning — 葡萄酒本体学习示例</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html" />
+    <rdfs:comment>受 Noy 与 McGuinness 的 Ontology Development 101 葡萄酒主题启发的原创简化 OWL 2 教学示例，并非官方完整 Wine 本体或原文逐条转换。所有酒庄、酒款、数值、搭配均为虚构教学数据；搭配仅表示本示例记录的推荐，不是通用饮食规则。无外部 imports，可离线读取。Wine 实例粒度为一款具体年份酒款，不是单瓶，也不是所有年份的品牌系列。</rdfs:comment>
+  </owl:Ontology>
+  <owl:AnnotationProperty rdf:about="https://example.org/wine-learning#chineseName" />
+  <owl:Class rdf:about="https://example.org/wine-learning#Wine">
+    <rdfs:label>Wine</rdfs:label>
+    <w:chineseName>葡萄酒</w:chineseName>
+    <rdfs:comment>一款具体年份酒款；可以有生产者、葡萄品种、颜色、酒体、甜度和产区。</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/wine-learning#hasColor" />
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/wine-learning#WineColor" />
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/wine-learning#hasMaker" />
+        <owl:someValuesFrom rdf:resource="https://example.org/wine-learning#Winery" />
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/wine-learning#madeFromGrape" />
+        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+        <owl:onClass rdf:resource="https://example.org/wine-learning#GrapeVariety" />
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#Winery">
+    <rdfs:label>Winery</rdfs:label>
+    <w:chineseName>酒庄</w:chineseName>
+    <rdfs:comment>生产葡萄酒的组织；不是 Wine 的子类。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#GrapeVariety">
+    <rdfs:label>GrapeVariety</rdfs:label>
+    <w:chineseName>葡萄品种</w:chineseName>
+    <rdfs:comment>品种本身；不是某一串葡萄。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#Region">
+    <rdfs:label>Region</rdfs:label>
+    <w:chineseName>产区或地理区域</w:chineseName>
+    <rdfs:comment>区域实例可通过 regionWithin 描述包含层级。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#Food">
+    <rdfs:label>Food</rdfs:label>
+    <w:chineseName>食物或菜品</w:chineseName>
+    <rdfs:comment>用于表达教学性的搭配关系。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineColor">
+    <rdfs:label>WineColor</rdfs:label>
+    <w:chineseName>葡萄酒颜色</w:chineseName>
+    <rdfs:comment>本示例的三种颜色枚举。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineBody">
+    <rdfs:label>WineBody</rdfs:label>
+    <w:chineseName>酒体</w:chineseName>
+    <rdfs:comment>本示例的轻盈、中等、饱满枚举。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineSugar">
+    <rdfs:label>WineSugar</rdfs:label>
+    <w:chineseName>甜度</w:chineseName>
+    <rdfs:comment>本示例的干型、半干型、甜型枚举。</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#Seafood">
+    <rdfs:label>Seafood</rdfs:label>
+    <w:chineseName>海鲜菜品</w:chineseName>
+    <rdfs:comment>Food 的子类。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Food" />
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#MeatDish">
+    <rdfs:label>MeatDish</rdfs:label>
+    <w:chineseName>肉类菜品</w:chineseName>
+    <rdfs:comment>Food 的子类。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Food" />
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#RedWine">
+    <rdfs:label>RedWine</rdfs:label>
+    <w:chineseName>红葡萄酒</w:chineseName>
+    <rdfs:comment>充分必要定义：Wine 且 hasColor 指向 Red。可从颜色事实自动分类。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasColor" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#Red" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#WhiteWine">
+    <rdfs:label>WhiteWine</rdfs:label>
+    <w:chineseName>白葡萄酒</w:chineseName>
+    <rdfs:comment>充分必要定义：Wine 且 hasColor 指向 White。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasColor" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#White" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#RoseWine">
+    <rdfs:label>RoseWine</rdfs:label>
+    <w:chineseName>桃红葡萄酒</w:chineseName>
+    <rdfs:comment>充分必要定义：Wine 且 hasColor 指向 Rose。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasColor" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#Rose" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#DryWine">
+    <rdfs:label>DryWine</rdfs:label>
+    <w:chineseName>干型葡萄酒</w:chineseName>
+    <rdfs:comment>充分必要定义：Wine 且 hasSugar 指向 Dry。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasSugar" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#Dry" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#FullBodiedRedWine">
+    <rdfs:label>FullBodiedRedWine</rdfs:label>
+    <w:chineseName>饱满酒体红葡萄酒</w:chineseName>
+    <rdfs:comment>必须同时是 RedWine 且 hasBody 为 Full；展示多条件分类。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#RedWine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasBody" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#Full" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#FrenchWine">
+    <rdfs:label>FrenchWine</rdfs:label>
+    <w:chineseName>法国产葡萄酒</w:chineseName>
+    <rdfs:comment>Wine 且 hasRegion 指向 France；区域属性链可推导 France。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#hasRegion" />
+            <owl:hasValue rdf:resource="https://example.org/wine-learning#France" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/wine-learning#SeafoodPairedWine">
+    <rdfs:label>SeafoodPairedWine</rdfs:label>
+    <w:chineseName>已记录海鲜搭配的葡萄酒</w:chineseName>
+    <rdfs:comment>Wine 且至少存在一个 pairsWellWith 目标属于 Seafood。不是所有白葡萄酒都自动适配海鲜。</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/wine-learning#Wine" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/wine-learning#pairsWellWith" />
+            <owl:someValuesFrom rdf:resource="https://example.org/wine-learning#Seafood" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/wine-learning#Wine" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Winery" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#GrapeVariety" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Region" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Food" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#WineColor" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#WineBody" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#WineSugar" />
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/wine-learning#RedWine" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#WhiteWine" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#RoseWine" />
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/wine-learning#Seafood" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#MeatDish" />
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#hasMaker">
+    <rdfs:label>hasMaker</rdfs:label>
+    <w:chineseName>由酒庄生产</w:chineseName>
+    <rdfs:comment>从酒款指向酒庄；与 produces 互逆。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#Winery" />
+    <owl:inverseOf rdf:resource="https://example.org/wine-learning#produces" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#produces">
+    <rdfs:label>produces</rdfs:label>
+    <w:chineseName>生产酒款</w:chineseName>
+    <rdfs:comment>hasMaker 的反向关系，主文件不显式录入 produces 实例事实，留给推理器推导。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Winery" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#Wine" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#madeFromGrape">
+    <rdfs:label>madeFromGrape</rdfs:label>
+    <w:chineseName>采用葡萄品种</w:chineseName>
+    <rdfs:comment>允许一款酒使用多个葡萄品种。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#GrapeVariety" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#hasColor">
+    <rdfs:label>hasColor</rdfs:label>
+    <w:chineseName>颜色</w:chineseName>
+    <rdfs:comment>本示例每款酒该属性至多有一个值；枚举值是相互不同的实例。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#WineColor" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#hasBody">
+    <rdfs:label>hasBody</rdfs:label>
+    <w:chineseName>酒体</w:chineseName>
+    <rdfs:comment>本示例每款酒该属性至多有一个值；枚举值是相互不同的实例。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#WineBody" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#hasSugar">
+    <rdfs:label>hasSugar</rdfs:label>
+    <w:chineseName>甜度</w:chineseName>
+    <rdfs:comment>本示例每款酒该属性至多有一个值；枚举值是相互不同的实例。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#WineSugar" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#hasRegion">
+    <rdfs:label>hasRegion</rdfs:label>
+    <w:chineseName>产区（含上级区域）</w:chineseName>
+    <rdfs:comment>可同时关联具体产区及其上级区域，不设功能性或基数限制。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#Region" />
+    <owl:propertyChainAxiom rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/wine-learning#hasRegion" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#regionWithin" />
+    </owl:propertyChainAxiom>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#regionWithin">
+    <rdfs:label>regionWithin</rdfs:label>
+    <w:chineseName>区域属于上级区域</w:chineseName>
+    <rdfs:comment>传递关系；例如学习谷在波尔多，波尔多在法国，可推导学习谷在法国。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Region" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#Region" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/wine-learning#pairsWellWith">
+    <rdfs:label>pairsWellWith</rdfs:label>
+    <w:chineseName>教学推荐搭配</w:chineseName>
+    <rdfs:comment>仅记录虚构教学案例中的搭配，不是现实饮食建议，也不由颜色自动产生。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="https://example.org/wine-learning#Food" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/wine-learning#wineName">
+    <rdfs:label>wineName</rdfs:label>
+    <w:chineseName>酒款名称</w:chineseName>
+    <rdfs:comment>字符串属性，与界面使用的 rdfs:label 区分。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/wine-learning#vintageYear">
+    <rdfs:label>vintageYear</rdfs:label>
+    <w:chineseName>年份</w:chineseName>
+    <rdfs:comment>教学年份，整数。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/wine-learning#alcoholPercent">
+    <rdfs:label>alcoholPercent</rdfs:label>
+    <w:chineseName>酒精度百分数</w:chineseName>
+    <rdfs:comment>例如 13.5 表示 13.5%，不是 0.135；这里只演示数值属性，未增加范围校验。</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/wine-learning#Wine" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineColor">
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Red" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#White" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#Rose" />
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Red">
+    <rdfs:label>Red</rdfs:label>
+    <w:chineseName>红色</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineColor。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineColor" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#White">
+    <rdfs:label>White</rdfs:label>
+    <w:chineseName>白色</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineColor。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineColor" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Rose">
+    <rdfs:label>Rose</rdfs:label>
+    <w:chineseName>桃红色</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineColor。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineColor" />
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineBody">
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Light" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#Medium" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#Full" />
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Light">
+    <rdfs:label>Light</rdfs:label>
+    <w:chineseName>轻盈</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineBody。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineBody" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Medium">
+    <rdfs:label>Medium</rdfs:label>
+    <w:chineseName>中等</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineBody。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineBody" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Full">
+    <rdfs:label>Full</rdfs:label>
+    <w:chineseName>饱满</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineBody。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineBody" />
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/wine-learning#WineSugar">
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/wine-learning#Dry" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#OffDry" />
+          <rdf:Description rdf:about="https://example.org/wine-learning#Sweet" />
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Dry">
+    <rdfs:label>Dry</rdfs:label>
+    <w:chineseName>干型</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineSugar。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineSugar" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#OffDry">
+    <rdfs:label>OffDry</rdfs:label>
+    <w:chineseName>半干型</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineSugar。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineSugar" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Sweet">
+    <rdfs:label>Sweet</rdfs:label>
+    <w:chineseName>甜型</w:chineseName>
+    <rdfs:comment>教学枚举值；属于 WineSugar。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#WineSugar" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#CabernetSauvignon">
+    <rdfs:label>CabernetSauvignon</rdfs:label>
+    <w:chineseName>赤霞珠</w:chineseName>
+    <rdfs:comment>仅用常见品种名称演示关系，不推断酒款颜色。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#GrapeVariety" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Merlot">
+    <rdfs:label>Merlot</rdfs:label>
+    <w:chineseName>梅洛</w:chineseName>
+    <rdfs:comment>仅用常见品种名称演示关系，不推断酒款颜色。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#GrapeVariety" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Chardonnay">
+    <rdfs:label>Chardonnay</rdfs:label>
+    <w:chineseName>霞多丽</w:chineseName>
+    <rdfs:comment>仅用常见品种名称演示关系，不推断酒款颜色。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#GrapeVariety" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#France">
+    <rdfs:label>France</rdfs:label>
+    <w:chineseName>法国</w:chineseName>
+    <rdfs:comment>地理名称用于教学。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Region" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#Bordeaux">
+    <rdfs:label>Bordeaux</rdfs:label>
+    <w:chineseName>波尔多</w:chineseName>
+    <rdfs:comment>区域层级示例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Region" />
+    <w:regionWithin rdf:resource="https://example.org/wine-learning#France" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#LearningValley">
+    <rdfs:label>LearningValley</rdfs:label>
+    <w:chineseName>学习谷（虚构产区）</w:chineseName>
+    <rdfs:comment>虚构产区，教学中设定其属于波尔多。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Region" />
+    <w:regionWithin rdf:resource="https://example.org/wine-learning#Bordeaux" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#UnitedStates">
+    <rdfs:label>UnitedStates</rdfs:label>
+    <w:chineseName>美国</w:chineseName>
+    <rdfs:comment>地理名称用于教学。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Region" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#NapaValley">
+    <rdfs:label>NapaValley</rdfs:label>
+    <w:chineseName>纳帕谷</w:chineseName>
+    <rdfs:comment>简化区域层级示例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Region" />
+    <w:regionWithin rdf:resource="https://example.org/wine-learning#UnitedStates" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#LearningWinery">
+    <rdfs:label>LearningWinery</rdfs:label>
+    <w:chineseName>学习酒庄</w:chineseName>
+    <rdfs:comment>虚构教学实例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Winery" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#RiverWinery">
+    <rdfs:label>RiverWinery</rdfs:label>
+    <w:chineseName>河畔酒庄</w:chineseName>
+    <rdfs:comment>虚构教学实例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Winery" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoFishDish">
+    <rdfs:label>DemoFishDish</rdfs:label>
+    <w:chineseName>示例鱼料理</w:chineseName>
+    <rdfs:comment>虚构教学实例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Seafood" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoBeefDish">
+    <rdfs:label>DemoBeefDish</rdfs:label>
+    <w:chineseName>示例牛肉料理</w:chineseName>
+    <rdfs:comment>虚构教学实例。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#MeatDish" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoRed2022">
+    <rdfs:label>DemoRed2022</rdfs:label>
+    <w:chineseName>学习酒庄示例红酒2022</w:chineseName>
+    <rdfs:comment>虚构酒款；只显式声明 Wine 类型，具体分类由推理器根据属性计算。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Wine" />
+    <w:hasMaker rdf:resource="https://example.org/wine-learning#LearningWinery" />
+    <w:hasColor rdf:resource="https://example.org/wine-learning#Red" />
+    <w:hasBody rdf:resource="https://example.org/wine-learning#Full" />
+    <w:hasSugar rdf:resource="https://example.org/wine-learning#Dry" />
+    <w:hasRegion rdf:resource="https://example.org/wine-learning#LearningValley" />
+    <w:madeFromGrape rdf:resource="https://example.org/wine-learning#CabernetSauvignon" />
+    <w:madeFromGrape rdf:resource="https://example.org/wine-learning#Merlot" />
+    <w:pairsWellWith rdf:resource="https://example.org/wine-learning#DemoBeefDish" />
+    <w:wineName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">学习酒庄示例红酒2022</w:wineName>
+    <w:vintageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</w:vintageYear>
+    <w:alcoholPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.5</w:alcoholPercent>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoWhite2023">
+    <rdfs:label>DemoWhite2023</rdfs:label>
+    <w:chineseName>学习酒庄示例白酒2023</w:chineseName>
+    <rdfs:comment>虚构酒款；只显式声明 Wine 类型，具体分类由推理器根据属性计算。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Wine" />
+    <w:hasMaker rdf:resource="https://example.org/wine-learning#LearningWinery" />
+    <w:hasColor rdf:resource="https://example.org/wine-learning#White" />
+    <w:hasBody rdf:resource="https://example.org/wine-learning#Light" />
+    <w:hasSugar rdf:resource="https://example.org/wine-learning#Dry" />
+    <w:hasRegion rdf:resource="https://example.org/wine-learning#Bordeaux" />
+    <w:madeFromGrape rdf:resource="https://example.org/wine-learning#Chardonnay" />
+    <w:pairsWellWith rdf:resource="https://example.org/wine-learning#DemoFishDish" />
+    <w:wineName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">学习酒庄示例白酒2023</w:wineName>
+    <w:vintageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</w:vintageYear>
+    <w:alcoholPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</w:alcoholPercent>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoRose2023">
+    <rdfs:label>DemoRose2023</rdfs:label>
+    <w:chineseName>河畔酒庄示例桃红2023</w:chineseName>
+    <rdfs:comment>虚构酒款；只显式声明 Wine 类型，具体分类由推理器根据属性计算。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Wine" />
+    <w:hasMaker rdf:resource="https://example.org/wine-learning#RiverWinery" />
+    <w:hasColor rdf:resource="https://example.org/wine-learning#Rose" />
+    <w:hasBody rdf:resource="https://example.org/wine-learning#Medium" />
+    <w:hasSugar rdf:resource="https://example.org/wine-learning#OffDry" />
+    <w:hasRegion rdf:resource="https://example.org/wine-learning#Bordeaux" />
+    <w:madeFromGrape rdf:resource="https://example.org/wine-learning#Merlot" />
+    <w:pairsWellWith rdf:resource="https://example.org/wine-learning#DemoFishDish" />
+    <w:wineName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">河畔酒庄示例桃红2023</w:wineName>
+    <w:vintageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</w:vintageYear>
+    <w:alcoholPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.5</w:alcoholPercent>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#DemoNapaRed2021">
+    <rdfs:label>DemoNapaRed2021</rdfs:label>
+    <w:chineseName>河畔酒庄示例纳帕红酒2021</w:chineseName>
+    <rdfs:comment>虚构酒款；只显式声明 Wine 类型，具体分类由推理器根据属性计算。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Wine" />
+    <w:hasMaker rdf:resource="https://example.org/wine-learning#RiverWinery" />
+    <w:hasColor rdf:resource="https://example.org/wine-learning#Red" />
+    <w:hasBody rdf:resource="https://example.org/wine-learning#Full" />
+    <w:hasSugar rdf:resource="https://example.org/wine-learning#Dry" />
+    <w:hasRegion rdf:resource="https://example.org/wine-learning#NapaValley" />
+    <w:madeFromGrape rdf:resource="https://example.org/wine-learning#CabernetSauvignon" />
+    <w:pairsWellWith rdf:resource="https://example.org/wine-learning#DemoBeefDish" />
+    <w:wineName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">河畔酒庄示例纳帕红酒2021</w:wineName>
+    <w:vintageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2021</w:vintageYear>
+    <w:alcoholPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</w:alcoholPercent>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/wine-learning#UnspecifiedWine">
+    <rdfs:label>UnspecifiedWine</rdfs:label>
+    <w:chineseName>资料不全的示例酒款</w:chineseName>
+    <rdfs:comment>故意不填写颜色、酒庄和葡萄。OWL 开放世界语义允许这些信息尚未知；存在性和基数公理不等于必填字段检查。</rdfs:comment>
+    <rdf:type rdf:resource="https://example.org/wine-learning#Wine" />
+  </owl:NamedIndividual>
+  <owl:AllDifferent>
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/wine-learning#Red" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#White" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Rose" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Light" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Medium" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Full" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Dry" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#OffDry" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Sweet" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#CabernetSauvignon" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Merlot" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Chardonnay" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#France" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#Bordeaux" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#LearningValley" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#UnitedStates" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#NapaValley" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#LearningWinery" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#RiverWinery" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoFishDish" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoBeefDish" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoRed2022" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoWhite2023" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoRose2023" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#DemoNapaRed2021" />
+      <rdf:Description rdf:about="https://example.org/wine-learning#UnspecifiedWine" />
+    </owl:distinctMembers>
+  </owl:AllDifferent>
+</rdf:RDF>

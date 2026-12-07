@@ -1,0 +1,61 @@
+{
+  "database": "winetestdb",
+  "seed": 20261204,
+  "mysql_min_version": "8.0.16",
+  "ontology_sha256": "b1ffac3f3750236543ddfac5f76c3db2863de812cd148adb7c48c69c8a7b453c",
+  "tables": {
+    "wine_colors": {
+      "rows": 3,
+      "description": "颜色枚举，对应 WineColor"
+    },
+    "wine_bodies": {
+      "rows": 3,
+      "description": "酒体枚举，对应 WineBody"
+    },
+    "wine_sugars": {
+      "rows": 3,
+      "description": "甜度枚举，对应 WineSugar"
+    },
+    "regions": {
+      "rows": 500,
+      "description": "产区及上级区域，对应 Region 和 regionWithin"
+    },
+    "wineries": {
+      "rows": 500,
+      "description": "酒庄，对应 Winery"
+    },
+    "grape_varieties": {
+      "rows": 500,
+      "description": "葡萄品种，对应 GrapeVariety"
+    },
+    "foods": {
+      "rows": 500,
+      "description": "菜品，对应 Food 及子类"
+    },
+    "wines": {
+      "rows": 500,
+      "description": "具体年份酒款，对应 Wine"
+    },
+    "wine_grapes": {
+      "rows": 624,
+      "description": "酒款与葡萄多对多，对应 madeFromGrape"
+    },
+    "wine_regions": {
+      "rows": 499,
+      "description": "酒款直接产区，对应 hasRegion 的显式事实"
+    },
+    "wine_food_pairings": {
+      "rows": 598,
+      "description": "酒款与菜品多对多，对应 pairsWellWith"
+    }
+  },
+  "total_rows": 4230,
+  "views": [
+    "v_region_ancestors",
+    "v_wine_regions_resolved",
+    "v_wine_details"
+  ],
+  "test_cases": 7,
+  "import_status": "imported_and_verified",
+  "verified_at": "2026-12-04T12:55:20.961880+08:00"
+}

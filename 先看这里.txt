@@ -1,0 +1,8 @@
+﻿葡萄酒本体学习示例
+
+1. 双击 WineLearning_学习指南.html，用浏览器阅读学习步骤。
+2. 在 Protégé 中选择 File → Open，打开 WineLearning.owl。
+3. Reasoner → HermiT，再选择 Start reasoner。
+4. 按指南使用 DL Query，观察自动分类与关系推导。
+
+本例为原创简化教学版，包含虚构酒款；没有外部 imports，可离线使用。

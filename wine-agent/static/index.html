@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wine · 本体数据助手</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#chat" aria-label="Wine 本体数据助手首页">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M10 5h12l-1.5 9a4.6 4.6 0 0 1-9 0L10 5Z" stroke="currentColor" stroke-width="1.8"/><path d="M11 10h10M16 18v8m-5 0h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="brand-word">Wine<span class="brand-subtitle">本体数据助手</span></span>
+    </a>
+    <nav class="navigation" aria-label="主导航">
+      <button class="nav-button active" data-tab="chat" aria-current="page">智能问答</button>
+      <button class="nav-button" data-tab="ontology">本体与数据</button>
+      <button class="nav-button" data-tab="settings">模型配置</button>
+    </nav>
+    <div class="local-label"><span class="local-dot"></span>本机服务</div>
+  </header>
+
+  <main class="app-main">
+    <div class="status-bar" aria-label="服务状态">
+      <span id="database-status" class="status-pill"><i></i>MySQL · 检查中</span>
+      <span id="ontology-status" class="status-pill"><i></i>本体推理 · 检查中</span>
+      <button id="model-status" class="status-pill status-button" type="button"><i></i>模型 · 检查中</button>
+      <button id="refresh-status" class="text-button status-refresh" type="button" title="刷新服务状态">刷新状态</button>
+    </div>
+
+    <section id="tab-chat" class="tab-panel" aria-labelledby="chat-heading">
+      <div class="page-intro">
+        <div><div class="eyebrow">WINE LEARNING / WORKSPACE</div><h1 id="chat-heading">用业务语言，查询葡萄酒数据</h1><p>从本体定义出发，推理对象关系，读取本机 MySQL 中的真实查询结果。</p></div>
+        <span class="source-label">WineLearning.owl <span>×</span> winetestdb</span>
+      </div>
+      <div class="workspace-grid">
+        <div class="chat-main">
+          <div class="chat-toolbar"><div class="mode-selector" role="group" aria-label="运行模式"><button class="mode-button active" data-mode="agent" aria-pressed="true">模型智能问答</button><button class="mode-button" data-mode="demo" aria-pressed="false">无需 Key · 链路验证</button></div><button class="text-button" id="clear-chat" type="button">清空对话</button></div>
+          <div id="mode-note" class="mode-note">使用你配置的模型理解问题，并调用本体与数据库工具。</div>
+          <div class="chat-area" id="chat-area" aria-live="polite" aria-relevant="additions">
+            <div id="chat-welcome" class="welcome">
+              <div class="welcome-icon" aria-hidden="true">W</div>
+              <h2>先从一杯葡萄酒开始</h2>
+              <p>试着询问产地、酒体、酒庄或菜品搭配。<br>也可以无需配置模型，先验证本体到数据库的读取链路。</p>
+              <div class="sample-grid">
+                <button class="sample-button" data-demo="french_full_red" data-question="有哪些法国产的饱满酒体红葡萄酒？"><span class="sample-kicker">本体分类 + 产区推理</span><span>法国的饱满酒体红葡萄酒</span></button>
+                <button class="sample-button" data-demo="red_wines" data-question="查看红葡萄酒，并告诉我价格和库存。"><span class="sample-kicker">分类 + 业务数据</span><span>红葡萄酒的价格与库存</span></button>
+                <button class="sample-button" data-demo="learning_winery" data-question="学习酒庄生产了哪些葡萄酒？"><span class="sample-kicker">酒款与酒庄关系</span><span>查看学习酒庄的葡萄酒</span></button>
+                <button class="sample-button" data-demo="seafood" data-question="有哪些葡萄酒记录了海鲜菜品的搭配？"><span class="sample-kicker">关系 + 对象类型</span><span>适合搭配海鲜的葡萄酒</span></button>
+              </div>
+            </div>
+            <div id="messages"></div>
+          </div>
+          <div id="busy-state" class="busy-state" hidden><span class="spinner"></span><span>正在执行查询，请稍候…</span><span class="busy-note">本体推理与模型调用可能需要一些时间</span></div>
+          <form id="chat-form" class="chat-composer">
+            <label for="question" class="sr-only">输入葡萄酒业务问题</label><textarea id="question" placeholder="例如：找出法国产的饱满酒体红酒，价格低于 300 元，库存至少 100 瓶。" rows="2" maxlength="6000"></textarea>
+            <div class="composer-bottom"><span>Enter 发送 · Shift + Enter 换行</span><button type="submit" class="button primary" id="send-button">发送问题</button></div>
+          </form>
+          <p class="composer-footnote">模拟业务数据，仅用于验证本体与智能体链路。查询结果以本机数据库为准。</p>
+        </div>
+        <aside class="evidence-sidebar">
+          <div class="sidebar-heading"><span class="eyebrow">QUERY EVIDENCE</span><h2>看见答案的依据</h2></div>
+          <div id="trace-placeholder" class="trace-placeholder">
+            <div class="flow-item"><span class="flow-number">01</span><div><h3>理解业务定义</h3><p>读取 OWL 中的类、属性与关系。</p></div></div>
+            <div class="flow-item"><span class="flow-number">02</span><div><h3>推理并查询数据</h3><p>将本体条件映射到数据库记录。</p></div></div>
+            <div class="flow-item"><span class="flow-number">03</span><div><h3>核对查询结果</h3><p>展开每一步，检查工具输入与返回。</p></div></div>
+            <div class="aside-tip">执行一次查询后，这里会显示服务实际返回的过程记录。</div>
+          </div>
+          <div id="trace-result" hidden><div id="query-meta" class="query-meta"></div><div id="trace-list"></div></div>
+          <div class="data-boundary"><span class="boundary-dot"></span><div><strong>数据与本体在本机</strong><p>使用云模型时，问题、相关定义和查询结果可能发送到对应模型服务。内网部署可配置内网兼容接口。</p></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-ontology" class="tab-panel" hidden aria-labelledby="ontology-heading">
+      <div class="page-intro"><div><div class="eyebrow">SEMANTICS / DATA</div><h1 id="ontology-heading">本体与数据</h1><p>检查服务实际加载的业务定义，以及数据库连接状态。</p></div><button id="refresh-ontology" class="button secondary">重新读取</button></div>
+      <div id="ontology-summary" class="summary-grid"></div>
+      <div class="catalog-layout"><aside class="catalog-nav"><button class="catalog-button active" data-catalog="classes">类 <span id="classes-count"></span></button><button class="catalog-button" data-catalog="object_properties">对象属性 <span id="object-count"></span></button><button class="catalog-button" data-catalog="data_properties">数据属性 <span id="data-count"></span></button><p>OWL 描述语义和逻辑关系。字段缺失不等同于本体中的逻辑矛盾。</p></aside><div class="catalog-main"><div class="catalog-toolbar"><h2 id="catalog-heading">类</h2><label class="catalog-search"><span class="sr-only">搜索本体定义</span><input type="search" id="catalog-search" placeholder="搜索名称、说明或定义…"></label></div><div id="catalog-list" class="catalog-list"><p class="empty-state">正在读取本体…</p></div></div></div>
+      <div class="database-panel"><div><h2>数据库数据表</h2><p>只读访问 winetestdb，查询过程不会修改业务数据。</p></div><div id="database-tables"></div></div>
+    </section>
+
+    <section id="tab-settings" class="tab-panel" hidden aria-labelledby="settings-heading">
+      <div class="page-intro"><div><div class="eyebrow">MODEL / CONNECTION</div><h1 id="settings-heading">配置你的模型</h1><p>选择千问、DeepSeek，或接入内网兼容服务。模型名称和接口地址均可自行修改。</p></div></div>
+      <div class="settings-layout"><form id="config-form" class="settings-card">
+        <div class="section-title"><span class="step-badge">01</span><div><h2>连接信息</h2><p>使用兼容 OpenAI Chat Completions 的接口。</p></div></div>
+        <div class="field"><label for="provider">模型服务</label><select id="provider"><option value="qwen">千问 Qwen</option><option value="deepseek">DeepSeek</option><option value="custom">自定义 / 内网服务</option></select></div>
+        <div class="field"><label for="base-url">Base URL</label><input id="base-url" type="url" placeholder="https://…/v1" autocomplete="off" required><p class="field-help">填写接口基础地址，不含 /chat/completions。千问可填工作空间地址或传统 DashScope 地址，地域与 Key 需匹配。</p></div>
+        <div class="field"><div class="field-label-row"><label for="model-name">模型名称</label><button id="refresh-models" class="text-button" type="button">获取模型列表</button></div><input id="model-name" list="model-options" placeholder="输入完整模型 ID，也可以从列表选择" autocomplete="off" required><datalist id="model-options"></datalist><p id="model-help" class="field-help">可填写服务商最新提供的模型 ID；预设列表不会限制可选模型。</p></div>
+        <div class="field"><div class="field-label-row"><label for="api-key">API Key</label><span id="key-status" class="key-status">尚未保存</span></div><div class="key-input-wrap"><input id="api-key" type="password" placeholder="输入你的 API Key" autocomplete="new-password" spellcheck="false"><button id="toggle-key" class="text-button" type="button" aria-label="显示 API Key">显示</button></div><p id="key-help" class="field-help">API Key 提交给本机服务保存，不会回显到页面或写入浏览器存储。</p></div>
+        <div class="settings-two-cols"><div class="field"><label for="thinking">思考模式</label><select id="thinking"><option value="auto">服务商默认</option><option value="enabled">开启</option><option value="disabled">关闭</option></select><p class="field-help">是否支持取决于所选模型。</p></div><div class="field"><label for="max-tokens">最大输出 Token</label><input id="max-tokens" type="number" min="256" max="16384" step="256" value="8192"><p class="field-help">用于限制单次模型输出长度。</p></div></div>
+        <div id="config-message" class="inline-message" role="status" hidden></div>
+        <div class="settings-actions"><button type="submit" id="save-config" class="button primary">保存配置</button><button id="test-model" type="button" class="button secondary">测试连接</button><button id="delete-key" type="button" class="text-button danger">删除已保存 Key</button></div>
+      </form><aside class="settings-sidebar"><div class="settings-note"><div class="eyebrow">GET STARTED</div><h2>三步开始使用</h2><ol><li>选择服务，填写对应的接口地址。</li><li>输入模型名称和 API Key，保存配置。</li><li>测试连接，再回到智能问答提问。</li></ol><a id="provider-help" href="https://help.aliyun.com/zh/model-studio/" target="_blank" rel="noopener noreferrer">查看服务商文档</a></div><div class="settings-note tinted"><h3>云模型与内网部署</h3><p>配置千问或 DeepSeek 云端 API 后，模型请求会离开本机。相关问题、本体定义和工具结果可能随请求发送。</p><p>若数据必须留在内网，请选择“自定义 / 内网服务”，填写企业内部模型接口。</p></div><div class="settings-note"><h3>还没有 API Key？</h3><p>在智能问答切换“无需 Key · 链路验证”，用固定示例检查本体推理与 MySQL 查询。该模式不调用大模型。</p><button type="button" class="text-button" id="try-demo">先验证数据链路</button></div></aside></div>
+    </section>
+  </main>
+  <footer class="app-footer"><span>WINE ONTOLOGY AGENT</span><span>OWL → 推理 → MySQL → 有依据的回答</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

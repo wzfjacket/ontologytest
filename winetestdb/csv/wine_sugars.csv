@@ -1,0 +1,4 @@
+﻿code,name_zh,ontology_iri
+Dry,干型,https://example.org/wine-learning#Dry
+OffDry,半干型,https://example.org/wine-learning#OffDry
+Sweet,甜型,https://example.org/wine-learning#Sweet
